@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BottleDesk - 顧客・ボトル管理システム</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loginScreen" class="login-screen">
+<div class="login-container">
+<h1>BottleDesk</h1>
+<p>顧客・ボトル管理システム</p>
+<input type="password" id="loginPassword" placeholder="パスワードを入力">
+<button id="loginButton">ログイン</button>
+<div id="loginError" class="error-message"></div>
+</div>
+</div>
+
+<div id="mainApp" class="main-app">
+<header class="header">
+<div class="header-left">綺薇_bottle</div>
+<div class="header-right">
+<button id="listBtn" class="header-btn active">一覧</button>
+<button id="newRegBtn" class="header-btn">新規登録</button>
+<button id="searchBtn" class="header-btn">検索</button>
+<button id="adminBtn" class="header-btn">管理画面</button>
+</div>
+</header>
+
+<div id="searchPanel" class="search-panel">
+<div class="search-row">
+<input type="text" id="searchKeyword" placeholder="顧客名・ネック・キーワード検索">
+<button id="executeSearch">検索</button>
+<button id="clearSearch">クリア</button>
+</div>
+<div class="search-row">
+<select id="filterType"><option value="">種類：全て</option></select>
+<select id="filterBrand"><option value="">銘柄：全て</option></select>
+<select id="filterCast"><option value="">キャスト：全て</option></select>
+<input type="date" id="filterDateFrom">
+<input type="date" id="filterDateTo">
+</div>
+<div id="searchNav" class="search-nav">
+<span id="searchCount"></span>
+<button id="prevResult">前へ</button>
+<button id="nextResult">次へ</button>
+</div>
+</div>
+
+<div class="main-content">
+<div class="macro-buttons">
+<button id="refBtn" class="macro-btn" disabled>参照</button>
+<button id="addBtn" class="macro-btn" disabled>追加</button>
+<button id="visitBtn" class="macro-btn" disabled>来店</button>
+</div>
+
+<div class="table-container">
+<table id="mainTable">
+<thead><tr>
+<th>ID</th><th>顧客名</th><th>ネック</th><th>指名</th><th>種類</th><th>銘柄</th><th>卸日</th><th>複数</th><th>経過</th><th>最終来店日</th>
+</tr></thead>
+<tbody id="tableBody"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div id="modalOverlay" class="modal-overlay"><div id="modalContent" class="modal-content"></div></div>
+<script src="app.js"></script>
+</body>
+</html>
